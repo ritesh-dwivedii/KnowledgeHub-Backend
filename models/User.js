@@ -18,7 +18,7 @@ const User = {
 
     create: async ({ username, email, password }) => {
         const [result] = await pool.query(
-            'INSERT INTO users (username, email, password) VALUES (?, ?, ?)',
+            'INSERT INTO users (username, email, password, createdAt) VALUES (?, ?, ?, NOW())',
             [username, email, password]
         );
         return { id: result.insertId, username, email };
