@@ -111,7 +111,7 @@ const Article = {
 
     create: async ({ title, content, summary, category, tags, authorId }) => {
         const [result] = await pool.query(
-            'INSERT INTO articles (title, content, summary, category, tags, authorId) VALUES (?, ?, ?, ?, ?, ?)',
+            'INSERT INTO articles (title, content, summary, category, tags, authorId, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())',
             [title, content, summary || '', category, tags || '', authorId]
         );
         return Article.findById(result.insertId);
